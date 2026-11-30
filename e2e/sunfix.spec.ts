@@ -520,3 +520,23 @@ test('an empty signed-in workspace keeps safe modules accessible and gates only 
   await expect(page.getByRole('heading', { name: 'Solar installation assets' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Add your first installation' })).toBeVisible();
 });
+test('public demo exposes professional, accurate search and social metadata', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page).toHaveTitle('SunFix AI | Solar Field Operations & Digital Twin');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Powering smarter');
+
+  const metadata = await page.evaluate(() => ({
+    description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
+    openGraphTitle: document.querySelector('meta[property="og:title"]')?.getAttribute('content') ?? '',
+    openGraphDescription: document.querySelector('meta[property="og:description"]')?.getAttribute('content') ?? '',
+    twitterTitle: document.querySelector('meta[name="twitter:title"]')?.getAttribute('content') ?? '',
+  }));
+
+  expect(metadata.description).toContain('interactive 3D digital twin');
+  expect(metadata.description).toContain('illustrative');
+  expect(metadata.openGraphTitle).toBe('SunFix AI | Solar Field Operations & Digital Twin');
+  expect(metadata.openGraphDescription).toContain('Sample data is illustrative');
+  expect(metadata.twitterTitle).toBe(metadata.openGraphTitle);
+  expect(metadata.description.toLowerCase()).not.toContain('demo prototype');
+});
