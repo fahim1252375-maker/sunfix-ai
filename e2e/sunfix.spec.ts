@@ -177,15 +177,16 @@ test('email/password accounts must verify their email before entering the accoun
   await page.getByRole('dialog', { name: 'Create your account' })
     .getByRole('button', { name: 'Create account', exact: true }).click();
 
-  await expect(page.getByRole('status')).toContainText(/verification email/i);
-  await expect(page.getByRole('dialog', { name: 'Welcome back' })).toBeVisible();
+  const welcomeBackDialog = page.getByRole('dialog', { name: 'Welcome back' });
+  await expect(welcomeBackDialog.getByRole('status')).toContainText(/verification email/i);
+  await expect(welcomeBackDialog).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Operations Command Center' })).toHaveCount(0);
 
   await page.getByRole('textbox', { name: 'Password', exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
 
-  await expect(page.getByRole('status')).toContainText(/not verified yet/i);
-  await expect(page.getByRole('dialog', { name: 'Welcome back' })).toBeVisible();
+  await expect(welcomeBackDialog.getByRole('status')).toContainText(/not verified yet/i);
+  await expect(welcomeBackDialog).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Operations Command Center' })).toHaveCount(0);
 });
 
