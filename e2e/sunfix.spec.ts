@@ -174,7 +174,8 @@ test('email/password accounts must verify their email before entering the accoun
   await page.getByLabel('Full name').fill('SunFix QA Account');
   await page.getByLabel('Email address').fill(email);
   await page.getByRole('textbox', { name: 'Password', exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Create your account' })
+    .getByRole('button', { name: 'Create account', exact: true }).click();
 
   await expect(page.getByRole('status')).toContainText(/verification email/i);
   await expect(page.getByRole('dialog', { name: 'Welcome back' })).toBeVisible();
