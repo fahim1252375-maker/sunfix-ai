@@ -76,7 +76,7 @@ export const WelcomeView: React.FC = () => {
             className="font-display text-lg sm:text-xl tracking-tight whitespace-nowrap shrink-0"
             style={{ color: TOKENS.bone }}
           >
-            SunFix <em className="italic" style={{ color: TOKENS.brass }}>Field</em>
+            SunFix <em className="italic" style={{ color: TOKENS.brass }}>AI</em>
           </a>
 
           <nav
