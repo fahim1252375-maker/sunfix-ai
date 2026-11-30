@@ -150,6 +150,33 @@ test('account dialog offers Google, email sign-in, registration and password res
   await expect(page.getByRole('button', { name: 'Send reset link' })).toBeVisible();
 });
 
+test('email/password accounts must verify their email before entering the account workspace', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+
+  await page.getByRole('dialog', { name: 'Welcome back' })
+    .getByRole('button', { name: 'Create an account' }).click();
+
+  const email = await page.evaluate(() => `sunfix-qa-${crypto.randomUUID()}@example.test`);
+  const password = 'SunFix-QA-Password-2026!';
+
+  await page.getByLabel('Full name').fill('SunFix QA Account');
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+
+  await expect(page.getByRole('status')).toContainText(/verification email/i);
+  await expect(page.getByRole('dialog', { name: 'Welcome back' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Operations Command Center' })).toHaveCount(0);
+
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
+
+  await expect(page.getByRole('status')).toContainText(/not verified yet/i);
+  await expect(page.getByRole('dialog', { name: 'Welcome back' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Operations Command Center' })).toHaveCount(0);
+});
+
 test('demo workspace navigation and simulated offline mode remain usable', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore Workspace' }).click();
