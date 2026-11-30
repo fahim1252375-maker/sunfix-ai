@@ -9,7 +9,6 @@ import { SolarTwinSvg2D } from '../components/SolarTwinSvg2D';
 import { useSunFix } from '../context/SunFixContext';
 import { DEMO_ASSETS, DEMO_FAULT_SCENARIOS, LIFECYCLE_STAGES } from '../data/demoData';
 import { TOKENS } from '../theme/tokens';
-import { getAppCheckStatus, isFirebaseConfigured } from '../services/firebase';
 import { SAFETY_HAZARD_CHECKS } from '../utils/diagnosticsLogic';
 
 const SolarDigitalTwin3D = React.lazy(() =>
@@ -42,8 +41,6 @@ export const WelcomeView: React.FC = () => {
 
   // Keep the public preview functional without showing an account-setup interstitial.
   const primaryAsset = assets[0] || DEMO_ASSETS[0];
-  const firebaseConfigured = isFirebaseConfigured();
-  const appCheckStatus = getAppCheckStatus();
 
   const onboardingSteps = [
     {
@@ -150,23 +147,6 @@ export const WelcomeView: React.FC = () => {
       <main id="top" className="flex-1">
         {/* Hero Section */}
         <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-20 space-y-12">
-          <div
-            role="status"
-            aria-label="Platform services and account readiness"
-            className="rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5 text-xs"
-            style={{ backgroundColor: TOKENS.moss, borderColor: TOKENS.hairlineStrong }}
-          >
-            <span className="font-mono-tech font-semibold tracking-wider whitespace-nowrap" style={{ color: TOKENS.brass }}>
-              PLATFORM STATUS
-            </span>
-            <p className="leading-relaxed" style={{ color: TOKENS.sage }}>
-              {!firebaseConfigured
-                ? 'Account access is being connected. The rooftop model and example records on this page are provided for preview.'
-                : appCheckStatus.state === 'active_enterprise'
-                  ? 'The account provider is configured and app security checks are active. The rooftop model and example records shown here are illustrative.'
-                  : 'Account sign-in is configured. Cloud sync and AI services are awaiting security verification; the rooftop model and example records shown here are illustrative.'}
-            </p>
-          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-6">
               <div className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: TOKENS.brass }}>
@@ -231,9 +211,6 @@ export const WelcomeView: React.FC = () => {
               <p className="leading-relaxed" style={{ color: TOKENS.sage }}>
                 Example diagnostic scenario: {activeFaultScenario.description}
               </p>
-              <div className="font-mono-tech text-[11px]" style={{ color: TOKENS.mint }}>
-                {firebaseConfigured ? 'Google account connection available · Cloud services awaiting security verification' : 'Account connection pending'}
-              </div>
             </div>
           </div>
 
