@@ -148,7 +148,7 @@ The public Vercel demo is available, but deployment availability does not certif
 
 Work-order completion must remain unavailable wherever the local and cloud group-commit protocol has not been implemented and verified. Never bypass safety checks to make a demo flow appear complete.
 
-The release checklist is maintained in [Production Readiness](docs/PRODUCTION_READINESS.md). The release evidence must identify the exact source commit and distinguish **PASS**, **PARTIAL**, **BLOCKED**, and **NOT VERIFIED**.
+The release checklist is maintained in [Production Readiness](docs/PRODUCTION_READINESS.md). The dated verification matrix and remaining gates are in [Final Release Evidence](docs/FINAL_RELEASE_EVIDENCE_2026-11-30.md). The release evidence must identify the exact source commit and distinguish **PASS**, **PARTIAL**, **BLOCKED**, and **NOT VERIFIED**.
 
 ## Contributing
 
