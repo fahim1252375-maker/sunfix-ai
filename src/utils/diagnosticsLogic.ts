@@ -179,7 +179,7 @@ export const MALFORMED_DEMO_RAW_OUTPUT = `{
   "assessmentStatus": "evidence_available",
   "possibleCauses": [],
   "requiredInformation": [],
-  "safeNextActions": ["Open live DC junction cover to inspect busbar"],
+  "safeNextActions": ["Unverified instruction withheld pending qualified human review"],
   "stopWork": false,
   "stopWorkReason": null,
   "sourceIds": ["kb-inv-g04", "fabricated-oem-manual-99x", "unknown-nec-999"]
