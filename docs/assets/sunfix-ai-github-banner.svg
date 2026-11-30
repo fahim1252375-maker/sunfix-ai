@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">SunFix AI — Solar Operations Intelligence</title>
+  <desc id="desc">A dark forest green branded banner with a glowing golden sun and a teal solar array.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071510"/>
+      <stop offset=".56" stop-color="#10251e"/>
+      <stop offset="1" stop-color="#0a1713"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#f8c96a" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#e6a83f" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#e6a83f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe5a0"/>
+      <stop offset="1" stop-color="#e8a93e"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#224b43"/>
+      <stop offset="1" stop-color="#102f2a"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#70ddb0" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#70ddb0" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#70ddb0" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="27" fill="none" stroke="#365348" stroke-opacity=".65" stroke-width="2"/>
+  <circle cx="905" cy="160" r="220" fill="url(#glow)"/>
+  <circle cx="905" cy="160" r="91" fill="#e8a93e" opacity=".12" filter="url(#soft)"/>
+  <g opacity=".26" stroke="#77bba0" stroke-width="1">
+    <path d="M650 28H1168M650 76H1168M650 124H1168M650 172H1168M650 220H1168M650 268H1168M650 316H1168"/>
+    <path d="M698 20V350M770 20V350M842 20V350M914 20V350M986 20V350M1058 20V350M1130 20V350"/>
+  </g>
+  <g transform="translate(902 156)">
+    <g stroke="#e8b65b" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <path d="M0-132V-112M0 112V132M-132 0H-112M112 0H132M-93-93L-79-79M79 79L93 93M93-93L79-79M-79 79L-93 93"/>
+    </g>
+    <circle r="83" fill="url(#sun)"/>
+    <circle r="70" fill="none" stroke="#fff0c8" stroke-opacity=".28" stroke-width="2"/>
+  </g>
+  <path d="M630 330C760 280 910 277 1190 310" fill="none" stroke="url(#line)" stroke-width="2"/>
+  <g transform="translate(700 242)">
+    <path d="M0 36L300 0L466 82L154 128Z" fill="url(#panel)" stroke="#69c8bd" stroke-width="3"/>
+    <path d="M50 30L204 104M124 21L278 93M198 12L352 84M272 4L426 75" stroke="#69c8bd" stroke-opacity=".75" stroke-width="2"/>
+    <path d="M87 25L52 116M160 16L127 105M234 7L202 96M308 0L278 87M382 13L351 98" stroke="#69c8bd" stroke-opacity=".75" stroke-width="2"/>
+    <path d="M154 128L136 168M466 82L492 128" stroke="#70ddb0" stroke-width="4"/>
+    <path d="M136 168L492 128" stroke="#70ddb0" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(76 82)">
+    <text x="0" y="0" fill="#f3ead7" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" letter-spacing="-1">SunFix <tspan fill="#efb74f" font-style="italic">AI</tspan></text>
+    <rect x="2" y="28" width="94" height="4" rx="2" fill="#efb74f"/>
+    <text x="0" y="91" fill="#b9d0c2" font-family="Arial, Helvetica, sans-serif" font-size="21" letter-spacing="3.2">SOLAR OPERATIONS INTELLIGENCE</text>
+    <text x="0" y="147" fill="#e3eee7" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600">Evidence-first field workflows.</text>
+    <text x="0" y="183" fill="#9bb7a8" font-family="Arial, Helvetica, sans-serif" font-size="20">Safer decisions. Offline resilience. Transparent AI.</text>
+    <g transform="translate(0 244)">
+      <rect x="0" y="0" width="184" height="40" rx="20" fill="#19362d" stroke="#4c7160"/>
+      <circle cx="20" cy="20" r="5" fill="#70ddb0"/>
+      <text x="36" y="26" fill="#d5e7dc" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="1.8">FREE LIVE DEMO</text>
+    </g>
+  </g>
+  <path d="M60 374H1140" stroke="#335448" stroke-width="1"/>
+  <text x="76" y="399" fill="#789a89" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">SUNFIX AI  /  FIELD SERVICE  /  DIGITAL TWIN</text>
+  <text x="1124" y="399" text-anchor="end" fill="#789a89" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">BUILD • VERIFY • IMPROVE</text>
+</svg>
