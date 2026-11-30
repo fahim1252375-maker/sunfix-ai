@@ -1,6 +1,20 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+async function openNavigationRoute(page: import('@playwright/test').Page, label: string) {
+  const desktopNavigation = page.getByRole('navigation', { name: 'Main navigation' });
+  if (await desktopNavigation.isVisible().catch(() => false)) {
+    await desktopNavigation.getByRole('button', { name: label, exact: true }).click();
+    return;
+  }
+
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  await page
+    .getByRole('navigation', { name: 'Mobile navigation' })
+    .getByRole('button', { name: label, exact: true })
+    .click();
+}
+
 async function enterDiagnostics(page: import('@playwright/test').Page) {
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore Workspace' }).click();
@@ -8,11 +22,7 @@ async function enterDiagnostics(page: import('@playwright/test').Page) {
   // gates the app shell. Wait before entering the wizard so hydration cannot
   // remount it halfway through a multi-step browser flow.
   await expect(page.getByText(/Loading your private workspace/)).toBeHidden({ timeout: 15_000 });
-  const diagnosticsLink = page.getByRole('button', { name: 'AI Diagnostics' });
-  if (!(await diagnosticsLink.isVisible().catch(() => false))) {
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
-  }
-  await diagnosticsLink.click();
+  await openNavigationRoute(page, 'AI Diagnostics');
 }
 
 test('landing page renders at desktop and mobile widths without horizontal overflow', async ({
@@ -454,20 +464,12 @@ test('a new account can register a real site and enter its first operational wor
   await page.getByRole('button', { name: 'Save Asset' }).click();
 
   await expect(page.getByRole('heading', { name: 'First User Site' })).toBeVisible();
-  const commandCenter = page.getByRole('button', { name: 'Command Center', exact: true });
-  if (!(await commandCenter.isVisible().catch(() => false))) {
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
-  }
-  await commandCenter.click();
+  await openNavigationRoute(page, 'Command Center');
   await expect(page.getByText('Not run yet')).toBeVisible();
   await page.getByRole('button', { name: 'New AI Diagnosis' }).click();
   await expect(page.getByText('First User Site').first()).toBeVisible();
 
-  const reportsLink = page.getByRole('button', { name: 'Reports', exact: true });
-  if (!(await reportsLink.isVisible().catch(() => false))) {
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
-  }
-  await reportsLink.click();
+  await openNavigationRoute(page, 'Reports');
   await expect(page.getByRole('heading', { name: 'Create your first diagnostic record first' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Generate FieldProof Report' })).toBeDisabled();
 });
@@ -489,34 +491,26 @@ test('an empty signed-in workspace keeps safe modules accessible and gates only 
   await expect(page.getByText('Account workspace · Initial setup')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Add your first installation' })).toHaveCount(0);
 
-  const openNavigationRoute = async (label: string) => {
-    const navItem = page.getByRole('button', { name: label, exact: true });
-    if (!(await navItem.isVisible().catch(() => false))) {
-      await page.getByRole('button', { name: 'Open navigation menu' }).click();
-    }
-    await navItem.click();
-  };
-
-  await openNavigationRoute('Knowledge Library');
+  await openNavigationRoute(page, 'Knowledge Library');
   await expect(page.getByRole('heading', { name: /Verified solar knowledge library/ })).toBeVisible();
 
-  await openNavigationRoute('Energy Impact');
+  await openNavigationRoute(page, 'Energy Impact');
   await expect(page.getByRole('heading', { name: /Energy Loss Impact Calculator/ })).toBeVisible();
 
-  await openNavigationRoute('Reports');
+  await openNavigationRoute(page, 'Reports');
   await expect(page.getByRole('heading', { name: /Verifiable FieldProof Reports/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Create your first diagnostic record first' })).toBeVisible();
 
-  await openNavigationRoute('AI Diagnostics');
+  await openNavigationRoute(page, 'AI Diagnostics');
   await expect(page.getByRole('heading', { name: 'Register an installation to start diagnostics' })).toBeVisible();
 
-  await openNavigationRoute('Digital Twin');
+  await openNavigationRoute(page, 'Digital Twin');
   await expect(page.getByRole('heading', { name: 'Register an installation to open the Digital Twin' })).toBeVisible();
 
-  await openNavigationRoute('FieldProof');
+  await openNavigationRoute(page, 'FieldProof');
   await expect(page.getByRole('heading', { name: 'Register an installation to capture FieldProof evidence' })).toBeVisible();
 
-  await openNavigationRoute('Assets');
+  await openNavigationRoute(page, 'Assets');
   await expect(page.getByRole('heading', { name: 'Solar installation assets' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Add your first installation' })).toBeVisible();
 });
