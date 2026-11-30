@@ -84,7 +84,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             className="text-left rounded"
           >
             <span className="font-display text-lg tracking-tight block" style={{ color: TOKENS.bone }}>
-              SunFix <em className="italic" style={{ color: TOKENS.brass }}>Field</em>
+              SunFix <em className="italic" style={{ color: TOKENS.brass }}>AI</em>
             </span>
             <span className="text-xs font-mono-tech" style={{ color: TOKENS.sage }}>
               SOLAR OPERATIONS · FIELD INTELLIGENCE
@@ -263,7 +263,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 style={{ borderColor: TOKENS.hairline }}
               >
                 <span className="font-display text-base">
-                  SunFix <em className="italic" style={{ color: TOKENS.brass }}>Field</em>
+                  SunFix <em className="italic" style={{ color: TOKENS.brass }}>AI</em>
                 </span>
                 <button
                   type="button"
