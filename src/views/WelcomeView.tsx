@@ -2,7 +2,6 @@ import React, { Suspense, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Box, CheckCircle2, FileText, ShieldAlert, Wrench } from 'lucide-react';
 import { EditorialHeadline } from '../components/EditorialHeadline';
-import { AccountDialog } from '../components/AccountDialog';
 import { HybridAISection } from '../components/HybridAISection';
 import { LifecycleStageVisual } from '../components/LifecycleStageVisuals';
 import { SolarTwinSvg2D } from '../components/SolarTwinSvg2D';
@@ -19,6 +18,7 @@ export const WelcomeView: React.FC = () => {
   const {
     navigate,
     user,
+    openAccountDialog,
     authError,
     assets,
     selectedTwinComponentId,
@@ -32,12 +32,6 @@ export const WelcomeView: React.FC = () => {
 
   const reducedMotion = useReducedMotion();
   const [onboardingStep, setOnboardingStep] = useState(0);
-  const [accountDialogOpen, setAccountDialogOpen] = useState(false);
-  const [accountDialogMode, setAccountDialogMode] = useState<'sign-in' | 'sign-up'>('sign-in');
-  const openAccountDialog = (mode: 'sign-in' | 'sign-up') => {
-    setAccountDialogMode(mode);
-    setAccountDialogOpen(true);
-  };
 
   // Keep the public preview functional without showing an account-setup interstitial.
   const primaryAsset = assets[0] || DEMO_ASSETS[0];
@@ -663,15 +657,6 @@ export const WelcomeView: React.FC = () => {
         </div>
       </footer>
 
-      <AccountDialog
-        open={accountDialogOpen}
-        initialMode={accountDialogMode}
-        onClose={() => setAccountDialogOpen(false)}
-        onAuthenticated={() => {
-          setAccountDialogOpen(false);
-          navigate('dashboard');
-        }}
-      />
     </div>
   );
 };
