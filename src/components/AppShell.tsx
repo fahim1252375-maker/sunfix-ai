@@ -87,7 +87,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               SunFix <em className="italic" style={{ color: TOKENS.brass }}>Field</em>
             </span>
             <span className="text-xs font-mono-tech" style={{ color: TOKENS.sage }}>
-              Solar Diagnostics Ops
+              SOLAR OPERATIONS · FIELD INTELLIGENCE
             </span>
           </button>
         </div>
@@ -182,7 +182,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   onClick={() => navigate('welcome')}
                   className="hidden sm:inline whitespace-nowrap hover:underline"
                 >
-                  SunFix Field
+                  SunFix AI
                 </button>
                 <span className="hidden sm:inline" aria-hidden="true">
                   /
@@ -275,7 +275,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <nav className="mt-4 space-y-1 flex-1 overflow-y-auto">
+              <nav className="mt-4 space-y-1 flex-1 overflow-y-auto" aria-label="Mobile navigation">
                 {NAV_ITEMS.map((item) => {
                   const Icon = item.icon;
                   const active = route === item.route;
@@ -328,7 +328,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           >
             <div className="flex items-center gap-2" style={{ color: TOKENS.brass }}>
               <Activity className="w-5 h-5" />
-              <h3 className="font-display text-base">Install SunFix Field on iOS</h3>
+              <h3 className="font-display text-base">Install SunFix AI on iOS</h3>
             </div>
             <p className="text-sm leading-relaxed" style={{ color: TOKENS.sage }}>
               1. Tap the Share button in Safari.<br />
