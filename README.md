@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="public/pwa-512x512.png" width="112" height="112" alt="SunFix AI app icon" />
+  <img src="docs/assets/sunfix-ai-github-banner.svg" alt="SunFix AI — Solar Operations Intelligence" width="100%" />
 </p>
-
-<h1 align="center">SunFix AI</h1>
 
 <p align="center">
   <strong>Evidence-first solar field operations. Built for clearer decisions, safer workflows, and resilient work in the field.</strong>
