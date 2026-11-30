@@ -54,7 +54,7 @@ Enabling the provider is a Firebase Console setting and does not require a Verce
 The app deliberately maps Firebase `auth/operation-not-allowed` to an actionable message. If that error remains after enabling the provider, verify that the app's configured `projectId` is the same project where the provider was enabled. Do not change Firestore Rules or billing to fix this Authentication provider error.
 
 
-## 9. Enable Google Authentication
+## 3. Enable Google Authentication
 
 1. In Firebase Console, open **Authentication** (the console may group this under **Security**).
 2. Open **Sign-in method** or **Sign-in providers**.
@@ -64,7 +64,7 @@ The app deliberately maps Firebase `auth/operation-not-allowed` to an actionable
 
 The Authentication authorized-domain list is separate from the domain allowlist on a reCAPTCHA Enterprise key.
 
-## 9. Target the existing Cloud Firestore database safely
+## 4. Target the existing Cloud Firestore database safely
 
 The existing project is `avid-grin-p01dl`, and its already-created database is `ai-studio-dcfb1e98-5786-4f95-9e81-c11da4cfcc33` in `asia-south1`. Do not create a project or database. First inspect the project's database list, verify the database ID/location and free-tier eligibility in Firebase Console, then compare its current Rules tab with `firestore.rules`.
 
@@ -86,7 +86,7 @@ After deployment, re-open that database's Rules tab and verify the published rul
 
 The app uses owner-scoped documents, verified-user authorization, validation, and deny-by-default rules. A client-side role or hidden UI control is not an authorization boundary; Firestore rules must enforce every read and write. The rules have passed the repository's Firestore Emulator tests, but you must still verify the intended live project after deployment.
 
-## 9. Configure App Check (required for live Firebase AI Logic)
+## 5. Configure App Check (required for live Firebase AI Logic)
 
 **Important current requirement:** Firebase automatically enforced App Check for Firebase AI Logic in all projects on **November 2, 2026**. Live AI requests must include a valid App Check token. Do not plan to leave App Check disabled for Firebase AI Logic.
 
@@ -104,7 +104,7 @@ The current app reads `VITE_FIREBASE_APPCHECK_DEBUG_TOKEN` only in Vite developm
 
 For details, see [Firebase App Check with reCAPTCHA Enterprise](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider) and [App Check for Firebase AI Logic](https://firebase.google.com/docs/ai-logic/app-check).
 
-## 9. Enable Firebase AI Logic
+## 6. Enable Firebase AI Logic
 
 1. In Firebase Console, select the same project used by the Web App.
 2. Open **AI Services -> AI Logic** and click **Get started**.
@@ -115,7 +115,7 @@ For details, see [Firebase App Check with reCAPTCHA Enterprise](https://firebase
 
 The app sends model requests through the Firebase AI Logic Web SDK (`firebase/ai`). The browser must not receive a private Gemini API key. Do not use a `VITE_GEMINI_API_KEY` variable. For private credentials or custom server-side model calls, use a backend endpoint and a secret manager.
 
-## 9. Verify on-device inference separately
+## 7. Verify on-device inference separately
 
 Firebase AI Logic's Web hybrid/on-device path requires a compatible desktop Chrome environment (the current guide specifies Chrome Desktop 139 or later and the built-in Prompt API). Availability also depends on device capability, browser flags/API exposure, and model readiness.
 
@@ -128,7 +128,7 @@ Firebase AI Logic's Web hybrid/on-device path requires a compatible desktop Chro
 
 Do not use a Stop-Work hazard sample to test inference: the deterministic safety gate is designed to stop before making a model request.
 
-## 9. Local Emulator Suite
+## 8. Local Emulator Suite
 
 1. Install dependencies with `bun install`.
 2. Set `VITE_USE_FIREBASE_EMULATORS=true` in `.env.local` only for local development.
