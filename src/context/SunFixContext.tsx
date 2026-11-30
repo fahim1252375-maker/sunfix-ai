@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AccountDialog } from '../components/AccountDialog';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   DEMO_ASSETS,
@@ -125,6 +126,8 @@ interface SunFixContextValue {
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
   authError: string | null;
+  openAccountDialog: (mode?: 'sign-in' | 'sign-up') => void;
+  closeAccountDialog: () => void;
 
   assets: Asset[];
   cases: DiagnosticCase[];
@@ -309,6 +312,13 @@ export const SunFixProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [accountDialogOpen, setAccountDialogOpen] = useState(false);
+  const [accountDialogMode, setAccountDialogMode] = useState<'sign-in' | 'sign-up'>('sign-in');
+  const openAccountDialog = useCallback((mode: 'sign-in' | 'sign-up' = 'sign-in') => {
+    setAccountDialogMode(mode);
+    setAccountDialogOpen(true);
+  }, []);
+  const closeAccountDialog = useCallback(() => setAccountDialogOpen(false), []);
   const storageScopeId = getStorageScopeId(user?.uid);
 
   const [assets, setAssets] = useState<Asset[]>(DEMO_ASSETS);
@@ -2181,6 +2191,8 @@ export const SunFixProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     signIn,
     signOut,
     authError,
+    openAccountDialog,
+    closeAccountDialog,
     assets,
     cases,
     workOrders,
@@ -2275,11 +2287,20 @@ export const SunFixProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       ) : (
         <div className="min-h-screen flex items-center justify-center bg-[#0E1A17] px-6 text-center text-[#DDE8DC]" role="status" aria-live="polite">
           <div>
-            <p className="text-sm font-semibold tracking-wide">SunFix Field</p>
+            <p className="text-sm font-semibold tracking-wide">SunFix AI</p>
             <p className="mt-2 text-xs text-[#AAB9AA]">Loading your private workspace…</p>
           </div>
         </div>
       )}
+      <AccountDialog
+        open={accountDialogOpen}
+        initialMode={accountDialogMode}
+        onClose={closeAccountDialog}
+        onAuthenticated={() => {
+          setAccountDialogOpen(false);
+          navigate('dashboard');
+        }}
+      />
     </SunFixContext.Provider>
   );
 };
