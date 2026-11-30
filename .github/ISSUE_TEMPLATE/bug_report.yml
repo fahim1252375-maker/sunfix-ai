@@ -1,0 +1,72 @@
+name: Bug report
+description: Report a reproducible product or engineering defect.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data only. Never include passwords, tokens, customer records, or unredacted operational logs.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and the affected area.
+      placeholder: A clear, concise description.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest safe sequence using demo or synthetic data.
+      placeholder: |
+        1. Open...
+        2. Select...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Landing page / navigation
+        - Authentication
+        - Asset registry
+        - Diagnostics / safety gate
+        - Work orders
+        - FieldProof / reports
+        - Offline persistence / sync
+        - Firebase / Firestore
+        - Performance / accessibility
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, viewport, and whether this is the public demo or a local emulator.
+      placeholder: "Chrome, macOS, desktop, local emulator"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Add screenshots or logs only after removing personal data, tokens, and private URLs.
+      render: text
+    validations:
+      required: false
