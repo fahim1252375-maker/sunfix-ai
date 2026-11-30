@@ -300,6 +300,18 @@ export async function createEmailAccount(
   return credential.user;
 }
 
+export async function resendCurrentAccountVerification(): Promise<void> {
+  assertFirebaseAccountConfiguration();
+  const currentUser = auth.currentUser;
+  if (!currentUser) {
+    throw new Error('Sign in to your account before requesting another verification email.');
+  }
+  if (currentUser.emailVerified) {
+    throw new Error('This email address is already verified.');
+  }
+  await sendEmailVerification(currentUser);
+}
+
 export async function sendAccountPasswordReset(email: string): Promise<void> {
   assertFirebaseAccountConfiguration();
   await sendPasswordResetEmail(auth, email.trim());
