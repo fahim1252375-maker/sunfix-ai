@@ -2,8 +2,8 @@ export type AppLanguage = 'en' | 'bn';
 
 const DICTIONARY: Record<AppLanguage, Record<string, string>> = {
   en: {
-    'app.title': 'SunFix Field',
-    'app.subtitle': 'Solar Diagnostics Ops',
+    'app.title': 'SunFix AI',
+    'app.subtitle': 'Solar Operations · Field Intelligence',
     'nav.dashboard': 'Command Center',
     'nav.assets': 'Assets',
     'nav.digitalTwin': 'Digital Twin',
@@ -41,8 +41,8 @@ const DICTIONARY: Record<AppLanguage, Record<string, string>> = {
     'twin.solarPosition': 'Solar Position',
   },
   bn: {
-    'app.title': 'সানফিক্স ফিল্ড',
-    'app.subtitle': 'সোলার ডায়াগনস্টিকস অপস',
+    'app.title': 'সানফিক্স এআই',
+    'app.subtitle': 'সোলার অপারেশনস · ফিল্ড ইন্টেলিজেন্স',
     'nav.dashboard': 'কমান্ড সেন্টার',
     'nav.assets': 'সোলার অ্যাসেট',
     'nav.digitalTwin': '৩ডি ডিজিটাল টুইন',

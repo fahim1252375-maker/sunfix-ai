@@ -60,7 +60,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
               <h1 className="text-lg font-display">Application Recovery</h1>
             </div>
             <p className="text-sm leading-relaxed" style={{ color: TOKENS.sage }}>
-              SunFix Field could not render this screen because an unexpected error occurred.
+              SunFix AI could not render this screen because an unexpected error occurred.
               Refresh the app version and try again. Your locally stored workspace is not cleared by this action.
             </p>
             <button

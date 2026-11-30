@@ -18,7 +18,6 @@ import {
 import { useSunFix } from '../context/SunFixContext';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { TOKENS } from '../theme/tokens';
-import { AccountDialog } from './AccountDialog';
 import type { ScreenRoute } from '../types/sunfix';
 import { AIRuntimeIndicator, SyncStatusIndicator } from './RuntimeStatusBadge';
 
@@ -47,13 +46,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     syncQueue,
     lastInferenceRecord,
     deviceAvailability,
+    openAccountDialog,
   } = useSunFix();
 
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showIOSModal, setShowIOSModal] = useState(false);
-  const [accountDialogOpen, setAccountDialogOpen] = useState(false);
-  const [accountDialogMode, setAccountDialogMode] = useState<'sign-in' | 'sign-up'>('sign-in');
 
   const pendingCount = syncQueue.filter((q) => q.status === 'pending' || q.status === 'failed').length;
   const activeNav = NAV_ITEMS.find((n) => n.route === route);
@@ -84,10 +82,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             className="text-left rounded"
           >
             <span className="font-display text-lg tracking-tight block" style={{ color: TOKENS.bone }}>
-              SunFix <em className="italic" style={{ color: TOKENS.brass }}>Field</em>
+              SunFix <em className="italic" style={{ color: TOKENS.brass }}>AI</em>
             </span>
             <span className="text-xs font-mono-tech" style={{ color: TOKENS.sage }}>
-              Solar Diagnostics Ops
+              SOLAR OPERATIONS · FIELD INTELLIGENCE
             </span>
           </button>
         </div>
@@ -182,7 +180,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   onClick={() => navigate('welcome')}
                   className="hidden sm:inline whitespace-nowrap hover:underline"
                 >
-                  SunFix Field
+                  SunFix AI
                 </button>
                 <span className="hidden sm:inline" aria-hidden="true">
                   /
@@ -235,12 +233,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             ) : (
               <button
                 type="button"
-                onClick={() => { setAccountDialogMode('sign-in'); setAccountDialogOpen(true); }}
+                onClick={() => openAccountDialog('sign-in')}
                 className="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
                 style={{ backgroundColor: TOKENS.brass, color: TOKENS.ink }}
               >
                 <span className="sm:hidden">Sign In</span>
-                <span className="hidden sm:inline">Sign in with Google</span>
+                <span className="hidden sm:inline">Sign in</span>
               </button>
             )}
           </div>
@@ -263,7 +261,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 style={{ borderColor: TOKENS.hairline }}
               >
                 <span className="font-display text-base">
-                  SunFix <em className="italic" style={{ color: TOKENS.brass }}>Field</em>
+                  SunFix <em className="italic" style={{ color: TOKENS.brass }}>AI</em>
                 </span>
                 <button
                   type="button"
@@ -275,7 +273,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <nav className="mt-4 space-y-1 flex-1 overflow-y-auto">
+              <nav className="mt-4 space-y-1 flex-1 overflow-y-auto" aria-label="Mobile navigation">
                 {NAV_ITEMS.map((item) => {
                   const Icon = item.icon;
                   const active = route === item.route;
@@ -309,16 +307,6 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         </main>
       </div>
 
-      <AccountDialog
-        open={accountDialogOpen}
-        initialMode={accountDialogMode}
-        onClose={() => setAccountDialogOpen(false)}
-        onAuthenticated={() => {
-          setAccountDialogOpen(false);
-          navigate('dashboard');
-        }}
-      />
-
       {/* iOS Install Guide Modal */}
       {showIOSModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
@@ -328,7 +316,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           >
             <div className="flex items-center gap-2" style={{ color: TOKENS.brass }}>
               <Activity className="w-5 h-5" />
-              <h3 className="font-display text-base">Install SunFix Field on iOS</h3>
+              <h3 className="font-display text-base">Install SunFix AI on iOS</h3>
             </div>
             <p className="text-sm leading-relaxed" style={{ color: TOKENS.sage }}>
               1. Tap the Share button in Safari.<br />

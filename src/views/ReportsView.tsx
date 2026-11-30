@@ -276,7 +276,7 @@ export const ReportsView: React.FC = () => {
             >
               <div>
                 <div className="text-xs font-mono-tech uppercase tracking-wider" style={{ color: TOKENS.brass }}>
-                  SunFix Field · FieldProof Verification Record
+                  SunFix AI · FieldProof Verification Record
                 </div>
                 <h2 className="font-display text-xl font-semibold mt-1 flex items-center gap-2" style={{ color: TOKENS.bone }}>
                   <FileText className="w-5 h-5" style={{ color: TOKENS.brass }} />

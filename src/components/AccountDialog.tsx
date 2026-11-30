@@ -3,9 +3,11 @@ import { Eye, EyeOff, LoaderCircle, X } from 'lucide-react';
 import { TOKENS } from '../theme/tokens';
 import {
   createEmailAccount,
+  resendCurrentAccountVerification,
   sendAccountPasswordReset,
   signInWithEmailAccount,
   signInWithGoogle,
+  signOutUser,
 } from '../services/firebase';
 
 type AccountMode = 'sign-in' | 'sign-up' | 'reset';
@@ -89,9 +91,22 @@ export const AccountDialog: React.FC<AccountDialogProps> = ({
         setMode('sign-in');
       } else if (mode === 'sign-up') {
         await createEmailAccount(name, email, password);
-        onAuthenticated();
+        await signOutUser();
+        setMode('sign-in');
+        setPassword('');
+        setNotice(`Account created. We requested a verification email for ${email.trim()}. Open that message, verify your email address, then sign in here.`);
       } else {
-        await signInWithEmailAccount(email, password);
+        const signedInUser = await signInWithEmailAccount(email, password);
+        if (!signedInUser.emailVerified) {
+          try {
+            await resendCurrentAccountVerification();
+            setNotice(`This email address is not verified yet. We requested another verification email for ${signedInUser.email || email.trim()}. Verify it, then sign in again.`);
+          } finally {
+            await signOutUser();
+          }
+          setPassword('');
+          return;
+        }
         onAuthenticated();
       }
     } catch (caught) {
@@ -149,7 +164,7 @@ export const AccountDialog: React.FC<AccountDialogProps> = ({
 
         <div className="mb-7 space-y-2 pr-8">
           <div className="font-display text-xl tracking-tight">
-            SunFix <em className="italic" style={{ color: TOKENS.brass }}>Field</em>
+            SunFix <em className="italic" style={{ color: TOKENS.brass }}>AI</em>
           </div>
           <h2 id="sunfix-account-title" className="font-display text-2xl font-semibold">
             {title}

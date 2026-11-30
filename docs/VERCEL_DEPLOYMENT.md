@@ -1,78 +1,83 @@
-# Vercel deployment and Render preview status
+# Vercel deployment and Preview status
 
-**Last checked:** 2026-11-27  
-**Source branch:** `hackathon/buildhybridai-2026-11-26`  
-**Validated source commit:** `b56ebd26de8f76b020f7fb4a7c7ff83d518ed6cc`
+**Last inspected:** 2026-11-30  
+**Vercel project:** `sunfix-ai`  
+**Git repository:** `fahim1252375-maker/sunfix-ai`  
+**Team plan:** Hobby
 
-## Vercel project
+## Production demo
 
-The `sunfix-ai` Vercel project is linked to `fahim1252375-maker/sunfix-ai` in the `minhazfahim442-8685` Hobby team. Its production branch is `main`. The project uses the repository-root Vite configuration:
+- Public URL: https://sunfix-ai.vercel.app/
+- Production branch: `main`
+- Audited production commit: `652747a70706e5ef10c52d86407de1785a9c1483`
+- Latest inspected deployment: READY
+- Production alias was confirmed to point to that deployment.
+- The site is a static Vite application; reaching HTTP 200 proves deployment availability, not Firebase integration or production operational readiness.
+
+## Pull request Preview
+
+The professional README, Firebase setup, navigation, and review improvements are being developed on:
+
+`chore/professional-demo-release-evidence`
+
+The inspected Preview for the previous commit `f0b3273316b2eb526f15481d0a147cd7a3b6205d` reached READY at:
+
+https://sunfix-pp905pv9r-minhazfahim442-8685.vercel.app/
+
+Vercel can generate a new Preview for each subsequent branch commit. Always use the latest deployment linked from PR #15 rather than assuming the URL above contains later commits. Preview URLs may be protected by Vercel Authentication/SSO and may require access to the owning Vercel team.
+
+## Project configuration
+
+The project is linked to the repository and uses:
 
 - Framework: Vite
-- Node.js: 24.x
-- Install: `bun install --frozen-lockfile`
-- Build: `bun run build`
-- Output: `dist`
-- SPA deep-link fallback: `/(.*) -> /index.html`
+- Node runtime: 24.x
+- Package manager: Bun (project pins Bun 1.4.5)
+- Build command: `bun run build`
+- Output directory: `dist`
+- SPA deep-link fallback configured in `vercel.json`
 
-### Verified Preview deployment
+## Environment variable inventory
 
-A Preview deployment was created from the exact validated source branch/commit above and reached **READY**. The HTML endpoint returned HTTP 200 when checked. The Preview URL is:
-
-`https://sunfix-ai-git-hackathon-buildhybrida-cf62ed-minhazfahim442-8685.vercel.app`
-
-The project currently has Vercel SSO protection enabled for deployment URLs; visitors may need access to the owning Vercel team. The deployment is a Preview, not a Production release. No custom domain has been assigned.
-
-### Environment configuration is still missing
-
-The Vercel project currently has **zero environment variables configured**. Consequently, this deployment is suitable for inspecting the static UI and deterministic demo mode only. It does not prove live Firebase sign-in, Firestore sync, App Check, or Firebase AI Logic.
-
-Before enabling those features, add the correct client configuration from the existing Firebase Web App to the Vercel Production and approved Preview environments:
+The inspected Vercel Production and Preview environments had these client configuration keys present (values intentionally not reproduced):
 
 - `VITE_FIREBASE_API_KEY`
 - `VITE_FIREBASE_AUTH_DOMAIN`
 - `VITE_FIREBASE_PROJECT_ID`
-- `VITE_FIREBASE_APP_ID`
-- `VITE_FIREBASE_MESSAGING_SENDER_ID`
 - `VITE_FIREBASE_STORAGE_BUCKET`
-- `VITE_FIRESTORE_DATABASE_ID` (the existing named database ID, not `(default)`, for live Firebase)
-- `VITE_RECAPTCHA_SITE_KEY` (the registered production App Check site key)
-- Optional: `VITE_FIREBASE_AI_MODEL`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+- `VITE_FIRESTORE_DATABASE_ID`
+- `VITE_FIREBASE_AI_MODEL`
 
-Use the existing project `avid-grin-p01dl` and named database `ai-studio-dcfb1e98-5786-4f95-9e81-c11da4cfcc33`; do not create another project/database or enable billing. Never put Firebase Admin credentials, service-account JSON, private Gemini keys, or App Check debug tokens in `VITE_*` variables. Web SDK configuration is public client configuration, but it must still match the actual registered Web App.
+The inspected inventory did **not** include `VITE_RECAPTCHA_SITE_KEY`. Production App Check attestation was therefore not proven. No App Check debug token should be used in Production.
 
-After configuring a deployment hostname, add only the intended hostname(s) to Firebase Authentication authorized domains and the reCAPTCHA Enterprise/App Check key allowlist. Do not add a broad untrusted preview wildcard.
+Firebase Authentication provider configuration is managed in Firebase Console, not by Vercel environment variables. The project owner has reported enabling Email/Password after the previous `auth/operation-not-allowed` message; no real account registration, verification-email delivery, sign-in, or password-reset test has yet been recorded in this deployment audit.
 
-### Build observations
+Do not paste environment values into GitHub issues, PR comments, or chat. A `VITE_*` value is exposed to the browser bundle and must never contain an Admin credential, service-account key, or private provider secret.
 
-The Vercel build completed successfully. It emitted a Vite warning about `__dirname` in `vite.config.ts` under the native config loader and a large-chunk warning (the 3D solar digital twin chunk is approximately 967 kB before gzip). These are non-blocking but should be addressed in a later performance/compatibility pass.
+## Preview and production safety
 
-## Render Static Site preview
+- PR Previews are for UI and isolated test validation; do not assume they use an isolated Firebase project/database.
+- The inspected Preview and Production environments both had Firebase client configuration. Avoid real-user sign-up, cloud writes, deletion, or live AI calls from a Preview unless a dedicated test tenant and isolated data path are established.
+- Do not change Production environment variables, promote a Preview, or deploy Firebase Rules without an explicit release decision and backup/recovery review.
+- Keep the no-cost AI Studio Starter arrangement. Do not enable paid billing or create another Firebase project/database as a workaround.
 
-A Render Static Site named `sunfix-ai-preview` was created in the confirmed `My Workspace` and linked to the same GitHub repository and source branch. The initial deploy completed successfully and Render reports its state as **live**.
+## Current release gates
 
-- URL: `https://sunfix-ai-preview.onrender.com`
-- Branch: `hackathon/buildhybridai-2026-11-26`
-- Commit: `b56ebd26de8f76b020f7fb4a7c7ff83d518ed6cc`
-- Build: `bun install --frozen-lockfile && bun run build`
-- Publish directory: `dist`
-- Auto-deploy: enabled for commits on the configured branch
+The following need independent evidence before real customer or technician data is accepted:
 
-The Render Static Site also has no Firebase environment variables. It is a static UI/demo deployment until the same Firebase Web App configuration and approved hostnames are configured. Render workspace inspection found no existing PostgreSQL or Key Value instance for this project; none was created. SunFix is a client-side Vite app whose cloud data provider is Firebase, and this repository does not define a separate Express/API server. A Render web service or database would therefore be unnecessary without a separately designed backend.
+1. Register and verify reCAPTCHA Enterprise App Check for the actual Production hostname.
+2. Verify Firebase Authentication (Google and Email/Password) with dedicated test inboxes.
+3. Compare live Firestore Rules with this repository's rules and validate schema compatibility before any rules deployment.
+4. Verify two-account owner isolation and cloud/offline reconciliation on a controlled test dataset.
+5. Verify Firebase AI Logic with a genuine response and explicit result-source reporting.
+6. Complete atomic work-order group commits, idempotent replay, and conflict recovery tests before enabling completion.
+7. Verify email delivery, full-app accessibility, performance budgets, and a backup/restore drill.
+8. Re-run the full CI workflow and retain screenshots/traces and a final report tied to the exact release commit.
 
-## Netlify
+A READY Vercel deployment is a hosting result only. It is not a production-readiness certification.
 
-No Netlify site was created or modified, as requested. The existing 34-site account inventory did not show a clearly named SunFix site.
+## Render preview
 
-## Production release gates
-
-Do not promote either preview to production until all of the following are complete:
-
-1. Resolve the open dependency audit findings recorded in `SECURITY_REVIEW.md` (currently 1 High, 2 Moderate, 1 Low, 0 Critical in the committed Bun audit).
-2. Configure and verify the actual Firebase Web App values in the hosting provider's environment settings.
-3. Configure the intended Auth authorized domains and production App Check/reCAPTCHA Enterprise attestation.
-4. Deploy the reviewed Firestore rules to the existing named database only after a backup and restore plan is approved.
-5. Verify live user sign-in, owner-isolated Firestore CRUD, cloud/offline reconciliation, App Check and Firebase AI Logic from an approved deployed hostname.
-6. Establish backup/export and recovery procedures; IndexedDB is not a backup and FieldProof image/audio/PDF files remain local-only.
-
-The GitHub branch and PR remain under review. This Preview deployment does not merge PR #4, change `main`, deploy Firestore rules, enable billing, or constitute a production release.
+The repository has previously been deployed as a Render Static Site at https://sunfix-ai-preview.onrender.com. That historical preview was configured for static UI/demo mode with no Firebase environment values. Its current availability and latest source commit were not independently rechecked during this inspection; use Vercel Production for the stable public demo.

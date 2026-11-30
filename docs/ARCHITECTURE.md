@@ -2,16 +2,20 @@
 
 ## Current topology
 
+The production hosting project is connected to this GitHub repository. Architecture describes the application; current deployment state is maintained separately in [Vercel deployment status](VERCEL_DEPLOYMENT.md).
+
 ```text
 Browser (React 19 + Vite PWA)
-  ├─ Firebase Auth: Google sign-in
+  ├─ Firebase Auth: Google and Email/Password sign-in
   ├─ Firebase App Check: reCAPTCHA Enterprise when configured
   ├─ Firebase AI Logic: direct client SDK; live project setup is not yet enabled
   ├─ Firestore named database: owner-scoped metadata writes through client SDK
   └─ IndexedDB: account-scoped workspace snapshot and retry queue
 
-Vercel: static `dist` hosting with SPA deep-link fallback (configuration prepared;
-        no project linked and no deployment made)
+Vercel: static `dist` hosting with SPA deep-link fallback; repository-linked project,
+        production alias `https://sunfix-ai.vercel.app/`, and branch Preview deployments.
+        Current deployment IDs, environment inventory, and verification limits are recorded
+        in `docs/VERCEL_DEPLOYMENT.md`.
 ```
 
 There is no Firebase Admin SDK, Vercel Function, standalone API server, Firebase Storage adapter, or remote object store. Firestore Security Rules remain the authorization boundary for client Firestore calls. Vercel does not replace Firebase Auth or Firestore.

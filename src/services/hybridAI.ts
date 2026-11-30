@@ -40,7 +40,7 @@ export const CLOUD_MODEL_NAME =
   (import.meta.env.VITE_FIREBASE_AI_MODEL as string | undefined)?.trim() || 'gemini-3.5-flash-lite';
 const CLOUD_REQUEST_TIMEOUT_MS = 60_000;
 
-const SYSTEM_INSTRUCTION = `You are SunFix Field's solar photovoltaic diagnostic assistant.
+const SYSTEM_INSTRUCTION = `You are SunFix AI's solar photovoltaic diagnostic assistant.
 Strict rules:
 1. Respond ONLY with a single valid JSON object matching the exact schema requested.
 2. Never fabricate numerical confidence scores or percentages.

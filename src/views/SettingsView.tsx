@@ -163,7 +163,7 @@ export const SettingsView: React.FC = () => {
                 className="min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90"
                 style={{ backgroundColor: TOKENS.brass, color: TOKENS.mossDeep }}
               >
-                Sign in with Google
+                Sign in or create account
               </button>
             )}
           </div>
