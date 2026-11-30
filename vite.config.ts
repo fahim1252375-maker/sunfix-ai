@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'SunFix Field — Hybrid AI Solar Diagnostics',
-          short_name: 'SunFix Field',
+          name: 'SunFix AI — Solar Operations Intelligence',
+          short_name: 'SunFix AI',
           description: 'Offline-ready hybrid AI diagnostics, 3D solar digital twin, safety gates, and FieldProof reports.',
           theme_color: '#0E1A17',
           background_color: '#0E1A17',

@@ -79,7 +79,7 @@ export const AssetsView: React.FC = () => {
         serialNumber: 'NOT-RECORDED',
         status: 'nominal' as const,
         lastInspectionAt: now,
-        notes: 'Registered in SunFix Field.',
+        notes: 'Registered in SunFix AI.',
       },
       {
         id: `comp-inv-${Date.now()}`,

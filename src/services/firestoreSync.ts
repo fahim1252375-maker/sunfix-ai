@@ -152,7 +152,7 @@ export async function syncQueueItemToFirestore(
   uid: string,
 ): Promise<{ status: 'synced' | 'conflict' | 'failed' | 'local_only'; error?: string; remoteSnapshot?: unknown; revision?: number }> {
   if (!auth.currentUser || auth.currentUser.uid !== uid || !auth.currentUser.emailVerified) {
-    return { status: 'failed', error: 'Verified Google sign-in required for cloud sync.' };
+    return { status: 'failed', error: 'A verified account is required for cloud sync.' };
   }
 
   if (item.operation !== 'upsert') return { status: 'failed', error: 'Delete replay is disabled until a user-confirmed deletion workflow exists.' };

@@ -1,6 +1,6 @@
 {
-  "name": "SunFix Field",
-  "description": "Hybrid AI Solar Diagnostics & Field Operations Platform — 3D digital twin, evidence-backed diagnostics, safety gates, offline sync, and FieldProof service reports.",
+  "name": "SunFix AI",
+  "description": "Evidence-first solar operations workspace with an interactive digital twin, safety-gated field workflows, transparent AI modes, and offline resilience.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

@@ -6,7 +6,7 @@ The production hosting project is connected to this GitHub repository. Architect
 
 ```text
 Browser (React 19 + Vite PWA)
-  ├─ Firebase Auth: Google sign-in
+  ├─ Firebase Auth: Google and Email/Password sign-in
   ├─ Firebase App Check: reCAPTCHA Enterprise when configured
   ├─ Firebase AI Logic: direct client SDK; live project setup is not yet enabled
   ├─ Firestore named database: owner-scoped metadata writes through client SDK

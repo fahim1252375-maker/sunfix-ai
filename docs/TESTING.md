@@ -51,15 +51,16 @@ The test is opt-in. Set the repository Actions variable `SUNFIX_RUN_LIVE_FIRESTO
 
 The accounts must be distinct and email-verified. The Firebase **Email/Password** provider must be enabled for these accounts; do not enable or change a production provider solely for this smoke test without project-owner review. Never paste passwords into chat or commit them. The test stops unless the configured project and database exactly match the approved target. Its default gate is off; emulator CI never receives these credentials.
 
-## Manual production Google Auth and App Check checklist
+## Manual production Authentication and App Check checklist
 
-1. Enable Google as a provider in the intended Firebase Authentication project.
-2. Add the production hostname to Authentication -> Authorized domains. You may add `localhost` here for Google sign-in development; this is separate from the reCAPTCHA Enterprise key's domain allowlist.
-3. Verify a real Google account can sign in and sign out in desktop and mobile browsers.
-4. Deploy SunFix AI to its actual production hostname and verify that the production reCAPTCHA Enterprise provider returns a valid App Check attestation there.
-5. Verify Firebase AI Logic cloud inference from the deployed hostname and confirm the SDK reports `in_cloud`.
-6. Create and read a user-owned cloud record, then repeat with a second account and confirm owner isolation.
-7. Test offline edits, reconnect, pending queue drain, conflict handling, and account switching with real accounts.
+1. In the intended Firebase Authentication project, enable the providers the product offers: Google and standard Email/Password. Email/Password is distinct from passwordless Email link.
+2. Add the production hostname to Authentication -> Authorized domains. You may add `localhost` here for local Auth development; this is separate from the reCAPTCHA Enterprise key's domain allowlist.
+3. With a dedicated test inbox, create an Email/Password account, receive and complete the email-verification link, then sign in. Confirm an unverified account is kept out of the cloud workspace and that a subsequent unverified sign-in requests another verification email.
+4. Verify a real Google account can sign in and sign out in desktop and mobile browsers.
+5. Deploy SunFix AI to its actual production hostname and verify that the production reCAPTCHA Enterprise provider returns a valid App Check attestation there.
+6. Verify Firebase AI Logic cloud inference from the deployed hostname and confirm the SDK reports `in_cloud`.
+7. Create and read a user-owned cloud record, then repeat with a second account and confirm owner isolation.
+8. Test offline edits, reconnect, pending queue drain, conflict handling, and account switching with dedicated test accounts.
 
 The emulator suite verifies owner-scoped Firestore rules and an authenticated, email-verified test principal writing through the actual Firebase SDK sync service. It does not replace real Google OAuth, live Firestore verification, or production reCAPTCHA Enterprise attestation.
 

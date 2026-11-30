@@ -2,17 +2,23 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 async function openNavigationRoute(page: import('@playwright/test').Page, label: string) {
-  const desktopNavigation = page.getByRole('navigation', { name: 'Main navigation' });
-  if (await desktopNavigation.isVisible().catch(() => false)) {
+  const isDesktopViewport = await page.evaluate(() =>
+    window.matchMedia('(min-width: 1024px)').matches,
+  );
+
+  if (isDesktopViewport) {
+    const desktopNavigation = page.getByRole('navigation', { name: 'Main navigation' });
+    await expect(desktopNavigation).toBeVisible();
     await desktopNavigation.getByRole('button', { name: label, exact: true }).click();
     return;
   }
 
-  await page.getByRole('button', { name: 'Open navigation menu' }).click();
-  await page
-    .getByRole('navigation', { name: 'Mobile navigation' })
-    .getByRole('button', { name: label, exact: true })
-    .click();
+  const openMenuButton = page.getByRole('button', { name: 'Open navigation menu' });
+  await expect(openMenuButton).toBeVisible();
+  await openMenuButton.click();
+  const mobileNavigation = page.getByRole('navigation', { name: 'Mobile navigation' });
+  await expect(mobileNavigation).toBeVisible();
+  await mobileNavigation.getByRole('button', { name: label, exact: true }).click();
 }
 
 async function enterDiagnostics(page: import('@playwright/test').Page) {
@@ -90,11 +96,16 @@ test('homepage still opens when browser IndexedDB is unavailable', async ({ page
   await expect(page.getByText(/Loading your private workspace/)).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Explore Workspace' }).click();
-  const desktopNavigation = page.getByRole('navigation', { name: 'Main navigation' });
-  if (await desktopNavigation.isVisible().catch(() => false)) {
-    await expect(desktopNavigation).toBeVisible();
+  const isDesktopViewport = await page.evaluate(() =>
+    window.matchMedia('(min-width: 1024px)').matches,
+  );
+  if (isDesktopViewport) {
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   } else {
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
+    const openMenuButton = page.getByRole('button', { name: 'Open navigation menu' });
+    await expect(openMenuButton).toBeVisible();
+    await openMenuButton.click();
+    await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Assets' })).toBeVisible();
   }
 });
@@ -162,14 +173,14 @@ test('email/password accounts must verify their email before entering the accoun
 
   await page.getByLabel('Full name').fill('SunFix QA Account');
   await page.getByLabel('Email address').fill(email);
-  await page.getByLabel('Password').fill(password);
+  await page.getByRole('textbox', { name: 'Password', exact: true }).fill(password);
   await page.getByRole('button', { name: 'Create account', exact: true }).click();
 
   await expect(page.getByRole('status')).toContainText(/verification email/i);
   await expect(page.getByRole('dialog', { name: 'Welcome back' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Operations Command Center' })).toHaveCount(0);
 
-  await page.getByLabel('Password').fill(password);
+  await page.getByRole('textbox', { name: 'Password', exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
 
   await expect(page.getByRole('status')).toContainText(/not verified yet/i);

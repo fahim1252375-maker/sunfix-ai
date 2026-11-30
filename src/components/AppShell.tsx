@@ -240,7 +240,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 style={{ backgroundColor: TOKENS.brass, color: TOKENS.ink }}
               >
                 <span className="sm:hidden">Sign In</span>
-                <span className="hidden sm:inline">Sign in with Google</span>
+                <span className="hidden sm:inline">Sign in</span>
               </button>
             )}
           </div>
